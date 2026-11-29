@@ -76,11 +76,6 @@ const negocio = {
         }
       } catch {}
       window.florellaTrack = (name, data = {}) => window.umami?.track(name, { ...attribution, ...data });
-      window.florellaMessage = message => {
-        if (!(location.pathname === '/solo-ofrendas' || location.pathname.startsWith('/solo-ofrendas/')) || !Object.values(attribution).some(Boolean)) return message;
-        const details = [attribution.source && `fuente: ${attribution.source}`, attribution.medium && `medio: ${attribution.medium}`, attribution.campaign && `campaña: ${attribution.campaign}`, attribution.google_ads && 'Google Ads'].filter(Boolean);
-        return `${message}\n\nOrigen: ${details.join(' · ')}`;
-      };
       document.addEventListener('click', (event) => {
         const link = event.target.closest?.('a[href*="wa.me/"]');
         if (!link) return;
@@ -88,13 +83,10 @@ const negocio = {
         const tipo = link.matches('[data-product-whatsapp], [data-dialog-whatsapp]') ? 'producto' : 'contacto';
         if (negocio === 'solo_ofrendas') {
           const url = new URL(link.href);
-          const message = link.href === link.dataset.annotatedHref
-            ? link.dataset.originalMessage
-            : url.searchParams.get('text') || 'Hola, me interesa hacer un pedido de Solo Ofrendas.';
-          link.dataset.originalMessage = message;
-          url.searchParams.set('text', window.florellaMessage(message));
-          link.href = url.toString();
-          link.dataset.annotatedHref = link.href;
+          if (!url.searchParams.get('text')) {
+            url.searchParams.set('text', 'Hola, me interesa hacer un pedido de Solo Ofrendas.');
+            link.href = url.toString();
+          }
         }
         const card = link.closest('[data-product]');
         const product = card?.dataset.name || (tipo === 'producto' ? document.querySelector('#product-dialog [data-product-name]')?.textContent : '');

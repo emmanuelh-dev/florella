@@ -342,7 +342,7 @@
   function openWhatsAppTo(number, message, tipo = 'contacto') {
     if (!/^[1-9]\d{9,14}$/.test(number)) return;
     window.florellaTrack?.('whatsapp_click', { negocio: number === '528142547600' ? 'solo_ofrendas' : 'florella', tipo });
-    window.open('https://wa.me/' + number + '?text=' + encodeURIComponent(window.florellaMessage?.(message) || message), '_blank', 'noopener,noreferrer');
+    window.open('https://wa.me/' + number + '?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
   }
   function openWhatsApp(message) { openWhatsAppTo(whatsapp, message); }
 
