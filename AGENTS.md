@@ -39,6 +39,7 @@ Definidos en `src/data/catalogo.js`, contra la API pública de Mimir:
 | Título de sección | `src/components/SeccionProductos.astro` |
 | Portada / botón principal | `src/components/Portada.astro` / `Boton.astro` |
 | Barra de secciones | `src/components/BarraCategorias.astro` |
+| Fotos y servicios de Eventos | `src/pages/eventos.astro` |
 | Encabezado, franja, menú, carrito, ficha, contacto, pie | `src/components/base/` |
 | SEO y orden general de la página | `src/layouts/Layout.astro` |
 - Estilo con **Tailwind puro y esquinas rectas** (`rounded-none`); sin CSS propio ni `<style>`.

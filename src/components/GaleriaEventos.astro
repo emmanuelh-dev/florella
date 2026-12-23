@@ -1,0 +1,25 @@
+---
+// Fotos de un montaje. En teléfono van en dos columnas y la primera ocupa todo el ancho si sobra una.
+const { titulo, fotos } = Astro.props;
+---
+
+<figure class="mt-8">
+  <figcaption class="mb-3 font-serif text-xl font-semibold">{titulo}</figcaption>
+  <div class:list={['grid grid-cols-2 gap-2 sm:gap-3', fotos.length > 2 && 'lg:grid-cols-3']}>
+    {fotos.map(({ archivo, ancho, alto, alt }, i) => (
+      <img
+        src={`/imagenes/evento-${archivo}.webp`}
+        width={ancho}
+        height={alto}
+        alt={alt}
+        loading="lazy"
+        class:list={[
+          'aspect-[4/3] w-full object-cover object-bottom',
+          i === 0 && fotos.length % 2 === 1 && 'col-span-2',
+          i === 0 && fotos.length === 3 && 'lg:col-span-1',
+          fotos.length === 1 && 'sm:aspect-[2/1]',
+        ]}
+      />
+    ))}
+  </div>
+</figure>
