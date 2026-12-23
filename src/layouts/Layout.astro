@@ -734,22 +734,20 @@ const negocio = {
             class="text-sm leading-relaxed whitespace-pre-line text-muted"
           >
           </p>
+          <a data-dialog-whatsapp target="_blank" rel="noopener noreferrer" class="mt-auto inline-flex items-center justify-center gap-2 bg-wine px-6 py-3 text-sm font-semibold text-white transition hover:bg-wine-hover">
+            <svg class="h-4 w-4" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+            Pedir por WhatsApp
+          </a>
           <button
             type="button"
             data-add-product
-            class="mt-auto inline-flex items-center justify-center gap-2 rounded-none bg-wine px-6 py-3 text-[12px] font-semibold tracking-[0.1em] text-white uppercase transition hover:bg-wine-hover"
+            class="inline-flex items-center justify-center gap-2 rounded-none bg-wine-soft px-6 py-3 text-[12px] font-semibold tracking-[0.1em] text-wine uppercase transition hover:bg-wine hover:text-white"
           >
             <svg class="h-4 w-4" aria-hidden="true"
               ><use href="#i-bag"></use></svg
             >
             Agregar al carrito
           </button>
-          {enSoloOfrendas && (
-            <a data-dialog-whatsapp target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-wine-soft px-6 py-3 text-sm font-semibold text-wine transition hover:bg-wine hover:text-white">
-              <svg class="h-4 w-4" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
-              Pedir por WhatsApp
-            </a>
-          )}
           <p class="text-[11px] text-muted">
             {enSoloOfrendas
               ? "Entrega en Monterrey y área metropolitana el mismo día, envío express de 1 a 3 horas. Pide por WhatsApp."
