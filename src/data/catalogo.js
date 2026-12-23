@@ -15,6 +15,7 @@
 //
 // Para cambiar un catalogo, actualiza su `id` aqui.
 // ============================================================
+import { createHash } from 'node:crypto';
 import snapshotFlorella from './florella.snapshot.json';
 import snapshotSoloOfrendas from './solo-ofrendas.snapshot.json';
 
@@ -101,6 +102,26 @@ function normalizar(data, config) {
   return items;
 }
 
+// Mimir conserva la dirección de una foto al reemplazarla. Se le agrega una
+// huella de su contenido para que el sitio y los navegadores no usen la vieja.
+async function conHuella(categorias) {
+  const productos = categorias.flatMap((cat) => cat.productos).filter((prod) => prod.imagen);
+  const descargar = async () => {
+    for (let prod = productos.shift(); prod; prod = productos.shift()) {
+      try {
+        const res = await fetch(prod.imagen, { signal: AbortSignal.timeout(15000) });
+        if (!res.ok) continue;
+        const huella = createHash('sha256').update(Buffer.from(await res.arrayBuffer())).digest('hex');
+        prod.imagen += `?v=${huella.slice(0, 12)}`;
+      } catch {
+        // Sin huella la foto sigue funcionando con su dirección normal.
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: 8 }, descargar));
+  return categorias;
+}
+
 const cache = new Map();
 
 // En desarrollo NO cacheamos: asi ves al instante lo que cambies en Mimir
@@ -125,7 +146,8 @@ export async function getCatalogo(nombre) {
         signal: AbortSignal.timeout(15000),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return normalizar(await res.json(), config);
+      const categorias = normalizar(await res.json(), config);
+      return CACHEAR ? await conHuella(categorias) : categorias;
     } catch (err) {
       console.warn(
         `[catalogo:${nombre}] API no disponible (${err.message}); usando snapshot local.`,
