@@ -19,7 +19,7 @@ const bloques = [...(destacados.length ? [{ nombre: 'Destacados', slug: 'destaca
   <!-- Hero -->
   <section
     aria-labelledby="ofrendas-title"
-    class="relative overflow-hidden border-b border-line bg-white"
+    class="relative overflow-hidden bg-white"
   >
     <div class="pointer-events-none absolute inset-0" aria-hidden="true">
       <img
@@ -69,7 +69,7 @@ const bloques = [...(destacados.length ? [{ nombre: 'Destacados', slug: 'destaca
     bloques.map((cat) => (
       <section
         id={`seccion-${cat.slug}`}
-        class="scroll-mt-32 border-b border-line bg-page py-6 sm:py-12"
+        class="scroll-mt-32 bg-white py-6 sm:py-10"
       >
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
           <div class="mb-4 flex items-baseline justify-between gap-4 sm:mb-6">
@@ -82,7 +82,7 @@ const bloques = [...(destacados.length ? [{ nombre: 'Destacados', slug: 'destaca
             </span>
           </div>
 
-          <div class="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+          <div class="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-4">
             {cat.productos.map((prod) => (
               <ProductCard
               whatsappPedido="528142547600"

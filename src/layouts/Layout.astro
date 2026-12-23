@@ -326,7 +326,7 @@ const negocio = {
       </div>
     )}
 
-    <nav aria-labelledby="secciones-titulo" class="border-b border-line bg-wine-soft">
+    <nav aria-labelledby="secciones-titulo" class="bg-wine-soft">
       <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-2.5 sm:flex-row sm:py-4 sm:items-center sm:justify-between sm:px-6">
         <p id="secciones-titulo" class="sr-only font-serif sm:not-sr-only text-xl font-semibold text-ink sm:text-2xl">¿Qué buscas?</p>
         <div class="grid grid-cols-3 gap-2">
@@ -338,10 +338,10 @@ const negocio = {
                 href={href}
                 aria-current={esPaginaActual ? "page" : activa ? "location" : undefined}
                 class:list={[
-                  "flex min-h-11 items-center justify-center border px-2 text-center text-sm font-semibold transition sm:px-5",
+                  "flex min-h-11 items-center justify-center px-2 text-center text-sm font-semibold transition sm:px-5",
                   activa
-                    ? "border-wine bg-wine text-white hover:bg-wine-hover"
-                    : "border-line bg-white text-ink hover:border-wine hover:text-wine",
+                    ? "bg-wine text-white hover:bg-wine-hover"
+                    : "text-ink-secondary hover:text-wine",
                 ]}
               >{texto}</a>
             );

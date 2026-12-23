@@ -26,7 +26,7 @@ const enlacePedido = whatsappPedido && `https://wa.me/${whatsappPedido}?text=${e
   data-description={descripcion}
   data-price={precio}
   data-occasions={occasions.join('|')}
-  class="group flex flex-col overflow-hidden rounded-none bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+  class="group flex flex-col overflow-hidden rounded-none bg-white"
 >
   <div class="relative aspect-[3/4] overflow-hidden bg-white">
     {
@@ -64,9 +64,9 @@ const enlacePedido = whatsappPedido && `https://wa.me/${whatsappPedido}?text=${e
       data-favorite={id}
       aria-label={'Guardar ' + nombre + ' en favoritos'}
       aria-pressed="false"
-      class="absolute top-3 right-3 z-[2] inline-flex h-9 w-9 items-center justify-center rounded-none bg-white/90 text-ink shadow-sm backdrop-blur transition hover:text-wine"
+      class="absolute top-1 right-1 z-[2] inline-flex h-11 w-11 items-center justify-center rounded-none text-white transition hover:scale-110 aria-pressed:[&_use]:fill-current"
     >
-      <svg class="h-[18px] w-[18px]" aria-hidden="true"
+      <svg class="h-6 w-6 drop-shadow-[0_1px_3px_rgba(0,0,0,0.75)]" aria-hidden="true"
         ><use href="#i-heart"></use></svg
       >
     </button>
@@ -83,7 +83,7 @@ const enlacePedido = whatsappPedido && `https://wa.me/${whatsappPedido}?text=${e
       </span>
     )}
   </div>
-  <div class="flex flex-1 flex-col p-3 sm:p-4">
+  <div class="flex flex-1 flex-col pt-3 pb-2">
     <h3 class="text-[13px] font-semibold text-ink sm:text-sm">{nombre}</h3>
     <div class="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-1">
       <p class="font-serif text-lg font-semibold text-wine lining-nums">{precioTexto}</p>

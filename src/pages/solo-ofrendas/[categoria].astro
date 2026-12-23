@@ -25,7 +25,7 @@ const tope = Math.max(paso, Math.ceil(precioMax / paso) * paso);
   title={`${categoria.nombre} · Solo Ofrendas · Florella`}
   description={`${categoria.nombre} — ${categoria.productos.length} arreglos del catálogo Solo Ofrendas de Florella. Entrega en Monterrey.`}
 >
-  <section class="bg-page py-10 sm:py-14">
+  <section class="bg-white py-6 sm:py-14">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <nav aria-label="Ruta" class="text-xs text-muted">
         <a href="/solo-ofrendas" class="transition hover:text-wine">Solo Ofrendas</a>
@@ -58,8 +58,8 @@ const tope = Math.max(paso, Math.ceil(precioMax / paso) * paso);
               class:list={[
                 'rounded-none px-3 py-1.5 text-[13px] font-medium transition',
                 cat.slug === categoria.slug
-                  ? 'bg-wine text-white'
-                  : 'bg-white text-ink-secondary ring-1 ring-line hover:bg-wine-soft hover:text-wine',
+                  ? 'bg-wine-soft text-wine'
+                  : 'text-ink-secondary hover:text-wine',
               ]}
             >
               {cat.nombre}
@@ -70,7 +70,7 @@ const tope = Math.max(paso, Math.ceil(precioMax / paso) * paso);
 
       <!-- Filtros y orden -->
       <div
-        class="mt-5 flex flex-col gap-4 bg-white p-4 sm:flex-row sm:items-end sm:p-5"
+        class="mt-5 flex flex-col gap-4 bg-page p-4 sm:flex-row sm:items-end sm:p-5"
       >
         <label
           class="flex flex-col gap-1.5 text-[11px] font-semibold tracking-[0.12em] text-ink-secondary uppercase"
@@ -78,7 +78,7 @@ const tope = Math.max(paso, Math.ceil(precioMax / paso) * paso);
           Ordenar por
           <select
             id="sort"
-            class="rounded-none bg-page px-3 py-2.5 text-sm font-normal tracking-normal text-ink normal-case outline-none transition focus:border-wine focus:ring-1 focus:ring-wine"
+            class="rounded-none bg-white px-3 py-2.5 text-sm font-normal tracking-normal text-ink normal-case outline-none transition focus:border-wine focus:ring-1 focus:ring-wine"
           >
             <option value="price-asc" selected>Precio: más barato al más caro</option>
             <option value="price-desc">Precio: más caro al más barato</option>
@@ -120,7 +120,7 @@ const tope = Math.max(paso, Math.ceil(precioMax / paso) * paso);
 
       <div
         id="product-grid"
-        class="mt-6 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4"
+        class="mt-6 grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-4"
       >
         {
           categoria.productos.map((prod) => (
