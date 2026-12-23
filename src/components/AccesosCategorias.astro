@@ -1,0 +1,48 @@
+---
+// Cuadrícula con foto y precio inicial para saltar a una sección.
+import { Image } from 'astro:assets';
+const { titulo, categorias } = Astro.props;
+---
+
+<section id="catalogo" class="scroll-mt-16 bg-white py-5 sm:py-10">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <h2 class="font-serif text-xl font-semibold text-ink sm:text-3xl">
+      {titulo}
+    </h2>
+    <ul class="mt-3 grid grid-cols-3 gap-2 sm:mt-6 sm:gap-4 lg:grid-cols-6">
+      {
+        categorias.map((cat) => (
+          <li>
+            <a href={`#seccion-${cat.slug}`} class="group block">
+              {
+                cat.imagen && (
+                  <span class="block aspect-[4/3] overflow-hidden sm:aspect-square">
+                    <Image
+                      src={cat.imagen}
+                      inferSize
+                      width={360}
+                      height={360}
+                      fit="cover"
+                      format="webp"
+                      widths={[180, 360]}
+                      sizes="(min-width: 1024px) 180px, 33vw"
+                      alt=""
+                      loading="lazy"
+                      class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+                    />
+                  </span>
+                )
+              }
+              <span class="mt-1.5 block text-[12px] leading-tight font-semibold text-ink transition group-hover:text-wine sm:text-sm">
+                {cat.titulo}
+              </span>
+              <span class="block text-[11px] text-muted sm:text-[12px]">
+                Desde {'$' + Number(cat.desde).toLocaleString('es-MX')}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

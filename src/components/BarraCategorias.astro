@@ -14,7 +14,7 @@ const { categorias, soloMovil = false } = Astro.props;
         <a
           href={`#seccion-${cat.slug}`}
           class="inline-flex min-h-10 items-center px-3 text-[13px] font-semibold whitespace-nowrap text-ink-secondary transition hover:text-wine aria-[current]:bg-wine-soft aria-[current]:text-wine"
-        >{cat.nombre}</a>
+        >{cat.titulo ?? cat.nombre}</a>
       </li>
     ))}
   </ul>

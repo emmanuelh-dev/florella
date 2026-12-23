@@ -1,7 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import ProductCard from '../../components/ProductCard.astro';
+import GridProductos from '../../components/GridProductos.astro';
 import { getCategoriasSoloOfrendas } from '../../data/catalogo.js';
+import { NEGOCIOS } from '../../data/negocios.js';
 
 export async function getStaticPaths() {
   const categorias = await getCategoriasSoloOfrendas();
@@ -40,7 +41,7 @@ const tope = Math.max(paso, Math.ceil(precioMax / paso) * paso);
           {categoria.nombre}
         </h1>
         <p class="text-sm text-muted">
-          {categoria.productos.length}
+          {categoria.productos.length}{' '}
           {categoria.productos.length === 1 ? 'artículo' : 'artículos'}
         </p>
       </div>
@@ -118,28 +119,8 @@ const tope = Math.max(paso, Math.ceil(precioMax / paso) * paso);
       >
       </p>
 
-      <div
-        id="product-grid"
-        class="mt-6 grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-4"
-      >
-        {
-          categoria.productos.map((prod) => (
-            <ProductCard
-              whatsappPedido="528142547600"
-              producto={{
-                id: prod.id,
-                nombre: prod.nombre,
-                descripcion: prod.descripcion,
-                precio: prod.precio,
-                imagen: prod.imagen,
-                alt: `${prod.nombre} — Florella`,
-                occasions: [categoria.nombre],
-                disponible: prod.disponible,
-                destacado: prod.destacado,
-              }}
-            />
-          ))
-        }
+      <div class="mt-6">
+        <GridProductos id="product-grid" productos={categoria.productos} negocio={NEGOCIOS.soloOfrendas} ocasion={categoria.nombre} />
       </div>
 
       <div

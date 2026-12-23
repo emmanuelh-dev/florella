@@ -1,0 +1,12 @@
+---
+// Cuadrícula de tarjetas: aquí se cambian las columnas y la separación de todo el catálogo.
+import ProductCard from './ProductCard.astro';
+const { productos, negocio, ocasion, ...atributos } = Astro.props;
+---
+
+<div
+  {...atributos}
+  class="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-4"
+>
+  {productos.map((producto) => <ProductCard producto={producto} negocio={negocio} ocasion={ocasion} />)}
+</div>

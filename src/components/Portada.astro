@@ -1,0 +1,30 @@
+---
+// Portada de cada catálogo. El título va en `titulo` (admite <br />) y las notas dentro del componente.
+import Boton from './Boton.astro';
+const { imagen, etiqueta, titulo, texto, boton, larga = false } = Astro.props;
+---
+
+<section aria-labelledby="portada-titulo" class="relative overflow-hidden bg-white">
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <img src={imagen} alt="" fetchpriority="high" class="h-full w-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-white/30 sm:via-white/60 sm:to-white/5"></div>
+  </div>
+  <div class="relative mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-12 lg:py-20">
+    <div class="flex max-w-2xl flex-col items-start gap-4 sm:gap-5">
+      {etiqueta && <span class="text-[11px] font-semibold tracking-[0.24em] text-wine uppercase">{etiqueta}</span>}
+      <h1
+        id="portada-titulo"
+        class:list={[
+          'font-serif font-semibold tracking-tight text-ink',
+          larga
+            ? 'text-[26px] leading-[1.12] sm:text-4xl lg:text-[3rem]'
+            : 'text-4xl leading-[1.1] sm:text-5xl lg:text-[3.4rem]',
+        ]}
+        set:html={titulo}
+      />
+      <p class="max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base">{texto}</p>
+      <Boton href="#catalogo" flecha>{boton}</Boton>
+      <slot />
+    </div>
+  </div>
+</section>

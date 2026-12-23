@@ -1,0 +1,6 @@
+---
+// Ícono de la lista de base/Iconos.astro. El tamaño y color van en `class`.
+const { nombre, class: clase = 'h-4 w-4 shrink-0' } = Astro.props;
+---
+
+<svg class={clase} aria-hidden="true"><use href={`#i-${nombre}`}></use></svg>

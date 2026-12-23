@@ -1,0 +1,17 @@
+---
+// Botón principal. Un enlace a WhatsApp u otro sitio se abre en otra pestaña.
+import Icono from './Icono.astro';
+const { href, icono, flecha = false, class: clase } = Astro.props;
+const externo = href.startsWith('http');
+---
+
+<a
+  href={href}
+  target={externo ? '_blank' : undefined}
+  rel={externo ? 'noopener noreferrer' : undefined}
+  class:list={['inline-flex min-h-12 items-center justify-center gap-2 bg-wine px-6 text-sm font-semibold text-white transition hover:bg-wine-hover', clase]}
+>
+  {icono && <Icono nombre={icono} />}
+  <slot />
+  {flecha && <Icono nombre="arrow" />}
+</a>

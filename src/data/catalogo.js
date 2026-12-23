@@ -144,6 +144,14 @@ export const getCategoriasFlorella = () => getCatalogo('florella');
 /** Catalogo funerario Solo Ofrendas. */
 export const getCategoriasSoloOfrendas = () => getCatalogo('soloOfrendas');
 
+/** Antepone la sección «Destacados» cuando hay productos marcados en Mimir. */
+export function conDestacados(categorias, secciones = categorias) {
+  const productos = [...new Map(categorias.flatMap((cat) => cat.productos)
+    .filter((prod) => prod.destacado)
+    .map((prod) => [prod.id, prod])).values()];
+  return productos.length ? [{ nombre: 'Destacados', slug: 'destacados', productos }, ...secciones] : secciones;
+}
+
 /** Formatea un precio como "$1,300 MXN". */
 export function formatearPrecio(precio) {
   return '$' + Number(precio).toLocaleString('es-MX') + ' MXN';

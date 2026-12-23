@@ -26,10 +26,23 @@ Definidos en `src/data/catalogo.js`, contra la API pública de Mimir:
 **Actualizar precios/fotos:** se hace en el panel de Mimir. En dev se ve al refrescar; para publicar, `bun run build`. Los `*.snapshot.json` son solo respaldo si la API falla.
 
 ## Convenciones
-- Un solo layout: `src/layouts/Layout.astro` (header, carrito, diálogos, scripts y SEO).
-- Tarjetas con `src/components/ProductCard.astro` (prop `cta`).
+- **Todo en componentes**: las páginas sólo arman piezas; si algo se repite, se extrae.
+- Iconos: `<Icono nombre="heart" />` (sprite en `src/components/base/Iconos.astro`).
+
+### Qué archivo tocar
+| Cambio | Archivo |
+| --- | --- |
+| WhatsApp, teléfono, avisos y textos de entrega por negocio | `src/data/negocios.js` (el del carrito también en `public/scripts/config.js`) |
+| Orden y nombres de las secciones del inicio | `src/pages/index.astro` |
+| Tarjeta de producto | `src/components/ProductCard.astro` |
+| Columnas y separación de tarjetas | `src/components/GridProductos.astro` |
+| Título de sección | `src/components/SeccionProductos.astro` |
+| Portada / botón principal | `src/components/Portada.astro` / `Boton.astro` |
+| Barra de secciones | `src/components/BarraCategorias.astro` |
+| Encabezado, franja, menú, carrito, ficha, contacto, pie | `src/components/base/` |
+| SEO y orden general de la página | `src/layouts/Layout.astro` |
 - Estilo con **Tailwind puro y esquinas rectas** (`rounded-none`); sin CSS propio ni `<style>`.
-- Iconos: sprite SVG en `Layout.astro`, tomados de https://lucide.dev/icons
+- Los iconos nuevos se toman de https://lucide.dev/icons
 - Carrito/favoritos/pedido: `public/scripts/tienda.js` (localStorage + WhatsApp).
 
 ## SEO

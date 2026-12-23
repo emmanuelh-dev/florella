@@ -1,0 +1,50 @@
+---
+// Opiniones de clientes.
+const TESTIMONIOS = [
+  {
+    texto: 'El arreglo llegó puntual a la capilla y quedó precioso. Muy atentos en todo momento.',
+    nombre: 'Cliente · Monterrey',
+  },
+  {
+    texto: 'Pedí por WhatsApp y en dos horas ya estaba entregado. Excelente servicio.',
+    nombre: 'Cliente · San Pedro',
+  },
+  {
+    texto: 'Las flores duraron muchísimo y el detalle personalizado quedó tal cual lo imaginaba.',
+    nombre: 'Cliente · Guadalupe',
+  },
+];
+---
+
+<section class="bg-white py-10 sm:py-14">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <span class="text-[11px] font-semibold tracking-[0.24em] text-wine uppercase"
+      >Opiniones</span
+    >
+    <h2 class="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+      Lo que opinan nuestros clientes
+    </h2>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {
+        TESTIMONIOS.map((t) => (
+          <figure class="bg-page p-6">
+            <div class="flex gap-1 text-wine" aria-label="5 de 5 estrellas">
+              {Array.from({ length: 5 }).map(() => (
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.9 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" />
+                </svg>
+              ))}
+            </div>
+            <blockquote class="mt-4 text-sm leading-relaxed text-ink-secondary">
+              “{t.texto}”
+            </blockquote>
+            <figcaption class="mt-4 text-[11px] font-semibold tracking-[0.12em] text-muted uppercase">
+              {t.nombre}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

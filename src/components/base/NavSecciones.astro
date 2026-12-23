@@ -1,0 +1,35 @@
+---
+import { negocioDeRuta } from '../../data/negocios.js';
+// Accesos principales: toda ocasión, funerales y eventos.
+const SECCIONES = [
+  { href: "/", texto: "Toda ocasión" },
+  { href: "/solo-ofrendas", texto: "Funerales" },
+  { href: "/eventos", texto: "Eventos" },
+];
+const rutaSeccion = Astro.url.pathname.replace(/\/$/, "") || "/";
+const negocio = negocioDeRuta(Astro.url.pathname);
+---
+
+<nav aria-labelledby="secciones-titulo" class="bg-wine-soft">
+  <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-2.5 sm:flex-row sm:py-4 sm:items-center sm:justify-between sm:px-6">
+    <p id="secciones-titulo" class="sr-only font-serif sm:not-sr-only text-xl font-semibold text-ink sm:text-2xl">¿Qué buscas?</p>
+    <div class="grid grid-cols-3 gap-2">
+      {SECCIONES.map(({ href, texto }) => {
+        const esPaginaActual = rutaSeccion === href;
+        const activa = esPaginaActual || (href !== "/" && href === negocio.inicio);
+        return (
+          <a
+            href={href}
+            aria-current={esPaginaActual ? "page" : activa ? "location" : undefined}
+            class:list={[
+              "flex min-h-11 items-center justify-center px-2 text-center text-sm font-semibold transition sm:px-5",
+              activa
+                ? "bg-wine text-white hover:bg-wine-hover"
+                : "text-ink-secondary hover:text-wine",
+            ]}
+          >{texto}</a>
+        );
+      })}
+    </div>
+  </div>
+</nav>

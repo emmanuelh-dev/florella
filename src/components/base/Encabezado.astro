@@ -1,0 +1,94 @@
+---
+import { negocioDeRuta } from '../../data/negocios.js';
+// Logo, navegación del catálogo, favoritos y carrito.
+const { navegacion } = Astro.props;
+const negocio = negocioDeRuta(Astro.url.pathname);
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur"
+>
+  <div
+    class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
+  >
+    <a
+      href={negocio.inicio}
+      aria-label="Florella, inicio"
+      class="flex shrink-0 items-center"
+    >
+      <img
+        src="/imagenes/logo.png"
+        alt="Florella Eventos y detalles"
+        class="h-10 w-auto object-contain sm:h-11"
+      />
+    </a>
+
+    <nav
+      aria-label="Navegación principal"
+      class="hidden items-center gap-1 md:flex"
+    >
+      {
+        navegacion.map((item) => (
+          <a
+            href={item.href}
+            aria-current={item.activo ? "page" : undefined}
+            class:list={[
+              "rounded-none px-3 py-2 text-[12px] font-semibold tracking-[0.1em] uppercase transition",
+              item.activo
+                ? "bg-wine-soft text-wine"
+                : "text-ink-secondary hover:bg-wine-soft/60 hover:text-wine",
+            ]}
+          >
+            {item.texto}
+          </a>
+        ))
+      }
+      <button
+        type="button"
+        data-open-dialog="contact-dialog"
+        class="cursor-pointer rounded-none bg-transparent px-3 py-2 text-[12px] font-semibold tracking-[0.1em] text-ink-secondary uppercase transition hover:bg-wine-soft/60 hover:text-wine"
+        >Contacto</button
+      >
+    </nav>
+
+    <div class="flex items-center gap-1 sm:gap-2">
+      <button
+        type="button"
+        id="favorites-toggle"
+        aria-label="Ver mis favoritos"
+        aria-pressed="false"
+        class="relative inline-flex h-10 w-10 items-center justify-center rounded-none text-ink-secondary transition hover:bg-wine-soft hover:text-wine"
+      >
+        <svg class="h-5 w-5" aria-hidden="true"
+          ><use href="#i-heart"></use></svg
+        >
+      </button>
+      <button
+        type="button"
+        data-open-dialog="cart-dialog"
+        aria-label="Abrir carrito"
+        class="relative inline-flex h-10 w-10 items-center justify-center rounded-none text-ink-secondary transition hover:bg-wine-soft hover:text-wine"
+      >
+        <svg class="h-5 w-5" aria-hidden="true"
+          ><use href="#i-cart"></use></svg
+        >
+        <span
+          data-cart-count
+          aria-hidden="true"
+          class="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-none bg-wine-badge px-1 text-[11px] font-semibold text-white"
+          >0</span
+        >
+      </button>
+      <button
+        type="button"
+        data-open-dialog="menu-dialog"
+        aria-label="Abrir menú"
+        class="relative inline-flex h-10 w-10 items-center justify-center rounded-none text-ink-secondary transition hover:bg-wine-soft hover:text-wine md:hidden"
+      >
+        <svg class="h-5 w-5" aria-hidden="true"
+          ><use href="#i-menu"></use></svg
+        >
+      </button>
+    </div>
+  </div>
+</header>

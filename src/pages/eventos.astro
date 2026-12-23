@@ -1,9 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Boton from "../components/Boton.astro";
+import { NEGOCIOS, enlaceWhatsapp } from "../data/negocios.js";
 
-const cotizacion =
-  "https://wa.me/528142547600?text=" +
-  encodeURIComponent("Hola, me gustaría cotizar la decoración floral para un evento.");
+const cotizacion = enlaceWhatsapp(NEGOCIOS.soloOfrendas, "Hola, me gustaría cotizar la decoración floral para un evento.");
 
 const servicios = [
   { titulo: "Centros de mesa", descripcion: "Arreglos para las mesas de invitados y la mesa principal." },
@@ -75,12 +75,7 @@ const montajesInstitucionales = [
           Decoramos bodas, XV años, ceremonias escolares y eventos institucionales en Monterrey. Podemos vestir las mesas y la entrada de una celebración o preparar el escenario y el podio para una ceremonia.
         </p>
       </div>
-      <a
-        href={cotizacion}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex min-h-12 shrink-0 items-center justify-center bg-wine px-5 text-sm font-semibold text-white transition hover:bg-wine-hover"
-      >Cotizar por WhatsApp</a>
+      <Boton href={cotizacion} class="shrink-0">Cotizar por WhatsApp</Boton>
     </div>
 
     <section aria-labelledby="eventos-institucionales">

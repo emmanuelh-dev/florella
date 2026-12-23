@@ -1,0 +1,21 @@
+---
+import { negocioDeRuta } from '../../data/negocios.js';
+// Franja negra con los avisos de servicio (textos en negocios.js).
+const negocio = negocioDeRuta(Astro.url.pathname);
+---
+
+<div class="group overflow-hidden border-b border-line bg-ink text-white">
+  <div class="text-center text-[11px] font-semibold tracking-[0.14em] uppercase motion-safe:flex motion-safe:w-max motion-safe:animate-franja motion-safe:group-hover:[animation-play-state:paused]">
+    {[false, true].map((duplicado) => (
+      <div
+        aria-hidden={duplicado ? "true" : undefined}
+        class:list={[
+          "px-6 py-3 motion-safe:flex motion-safe:min-w-screen motion-safe:shrink-0 motion-safe:justify-around motion-safe:gap-12 motion-safe:whitespace-nowrap",
+          duplicado ? "motion-reduce:hidden" : "motion-reduce:flex motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-x-8 motion-reduce:gap-y-1",
+        ]}
+      >
+        {negocio.avisos.map((aviso) => <span>{aviso}</span>)}
+      </div>
+    ))}
+  </div>
+</div>

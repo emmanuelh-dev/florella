@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
@@ -10,7 +10,8 @@ import { SECCIONES } from '../src/data/articulos.js';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const load = (name) => readFileSync(join(root, name), 'utf8');
 const source = load('src/pages/index.astro');
-const layout = load('src/layouts/Layout.astro');
+const layout = ['src/layouts/Layout.astro', ...readdirSync(join(root, 'src/components'), { recursive: true })
+  .filter((name) => name.endsWith('.astro')).map((name) => `src/components/${name}`)].map(load).join('\n');
 const css = load('src/styles/global.css');
 const preview = load('ABRIR-DISENO.html');
 
@@ -27,9 +28,9 @@ test('articulos.js tiene cinco productos con datos completos', () => {
 });
 
 test('Todas las imagenes referenciadas existen', () => {
-  const html = load('src/pages/index.astro');
+  const html = source + '\n' + layout;
   const paths = [];
-  for (const m of html.matchAll(/src="(\/imagenes\/[^"]+)"/g)) paths.push(m[1]);
+  for (const m of html.matchAll(/(?:src|imagen)="(\/imagenes\/[^"]+)"/g)) paths.push(m[1]);
   for (const sec of SECCIONES) {
     for (const a of sec.articulos) paths.push(a.imagen);
   }

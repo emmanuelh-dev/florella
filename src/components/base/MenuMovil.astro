@@ -1,0 +1,63 @@
+---
+import { enlaceWhatsapp, negocioDeRuta } from '../../data/negocios.js';
+// Menú lateral del teléfono.
+const { navegacion } = Astro.props;
+const negocio = negocioDeRuta(Astro.url.pathname);
+---
+
+<dialog
+  id="menu-dialog"
+  aria-labelledby="menu-title"
+  class="m-0 top-0 bottom-0 left-0 right-auto h-dvh max-h-none w-[min(80vw,320px)] max-w-none -translate-x-full overflow-y-auto rounded-none border-r border-line bg-white p-0 text-ink shadow-[24px_0_60px_-20px_rgba(0,0,0,0.45)] backdrop:bg-black/50 transition-transform duration-300 ease-out open:translate-x-0 starting:open:-translate-x-full"
+>
+  <div class="h-1 w-full bg-wine"></div>
+  <div class="flex items-center justify-between border-b border-line px-6 py-5">
+    <span
+      id="menu-title"
+      class="text-[10px] font-semibold tracking-[0.28em] text-wine uppercase"
+      >Menú</span
+    >
+    <button
+      type="button"
+      data-close-dialog
+      aria-label="Cerrar menú"
+      class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-none text-ink-secondary transition hover:border-wine hover:text-wine"
+    >
+      <svg class="h-4 w-4" aria-hidden="true"
+        ><use href="#i-close"></use></svg
+      >
+    </button>
+  </div>
+  <nav aria-label="Menú" class="flex flex-col p-4">
+    {
+      navegacion.map((item) => (
+        <a
+          href={item.href}
+          aria-current={item.activo ? "page" : undefined}
+          class="border-b border-line px-2 py-4 text-[13px] font-semibold tracking-[0.1em] text-ink uppercase transition hover:text-wine"
+        >
+          {item.texto}
+        </a>
+      ))
+    }
+    <button
+      type="button"
+      data-open-dialog="contact-dialog"
+      class="px-2 py-4 text-left text-[13px] font-semibold tracking-[0.1em] text-ink uppercase transition hover:text-wine"
+      >Contacto</button
+    >
+  </nav>
+  <div class="px-4 pb-6">
+    <a
+      href={enlaceWhatsapp(negocio)}
+      target="_blank"
+      rel="noopener"
+      class="inline-flex w-full items-center justify-center gap-2 rounded-none bg-wine px-5 py-3 text-[12px] font-semibold tracking-[0.1em] text-white uppercase transition hover:bg-wine-hover"
+    >
+      <svg class="h-5 w-5" aria-hidden="true"
+        ><use href="#i-whatsapp"></use></svg
+      >
+      WhatsApp
+    </a>
+  </div>
+</dialog>
