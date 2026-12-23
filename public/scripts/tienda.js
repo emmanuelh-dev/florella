@@ -249,7 +249,7 @@
     };
     base.qty = qty + 1;
     cart.set(id, base);
-    if (enSoloOfrendas) window.florellaTrack?.('agregar_carrito', { producto: base.name, id, precio: base.price });
+    window.florellaTrack?.('agregar_carrito', { producto: base.name, id, precio: base.price });
     renderCart();
     notify(base.name + ' se agregó a tu carrito.');
   }
@@ -268,7 +268,7 @@
     const img = card.querySelector('img');
     const imagen = img ? img.getAttribute('src') || '' : '';
     const nombre = card.dataset.name || 'Arreglo';
-    if (enSoloOfrendas) window.florellaTrack?.('producto_detalle', { producto: nombre, id: card.dataset.id });
+    window.florellaTrack?.('producto_detalle', { producto: nombre, id: card.dataset.id });
     const precio = Number(card.dataset.price) || 0;
     const descripcion = (card.dataset.description || '').trim();
     productDialog.querySelector('[data-product-image]').src = imagen;
@@ -324,7 +324,7 @@
   $$('[data-open-dialog]').forEach((button) => button.addEventListener('click', () => {
     const dialog = document.getElementById(button.dataset.openDialog);
     if (!dialog) return;
-    if (enSoloOfrendas && button.dataset.openDialog === 'cart-dialog') window.florellaTrack?.('abrir_carrito', { productos: cart.size });
+    if (button.dataset.openDialog === 'cart-dialog') window.florellaTrack?.('abrir_carrito', { productos: cart.size });
     if (!dialog.open) dialog.showModal();
     document.body.classList.add('overflow-hidden');
   }));

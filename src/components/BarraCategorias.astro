@@ -1,0 +1,20 @@
+---
+// Accesos a las secciones del catálogo; se quedan a la vista al bajar.
+const { categorias, soloMovil = false } = Astro.props;
+---
+
+<nav
+  aria-label="Secciones del catálogo"
+  class:list={['sticky top-16 z-40 border-b border-line bg-white/95 backdrop-blur', soloMovil && 'md:hidden']}
+>
+  <ul class="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-2.5 [scrollbar-width:none] sm:px-6">
+    {categorias.map((cat) => (
+      <li class="shrink-0">
+        <a
+          href={`#seccion-${cat.slug}`}
+          class="inline-flex min-h-10 items-center border border-line bg-white px-3.5 text-[13px] font-semibold whitespace-nowrap text-ink transition hover:border-wine hover:text-wine"
+        >{cat.nombre}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
