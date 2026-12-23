@@ -1,9 +1,10 @@
 ---
-// Accesos a las secciones del catálogo; se quedan a la vista al bajar.
+// Accesos a las secciones del catálogo; se quedan a la vista al bajar y tienda.js marca la sección actual.
 const { categorias, soloMovil = false } = Astro.props;
 ---
 
 <nav
+  data-section-nav
   aria-label="Secciones del catálogo"
   class:list={['sticky top-16 z-40 border-b border-line bg-white/95 backdrop-blur', soloMovil && 'md:hidden']}
 >
@@ -12,7 +13,7 @@ const { categorias, soloMovil = false } = Astro.props;
       <li class="shrink-0">
         <a
           href={`#seccion-${cat.slug}`}
-          class="inline-flex min-h-10 items-center border border-line bg-white px-3.5 text-[13px] font-semibold whitespace-nowrap text-ink transition hover:border-wine hover:text-wine"
+          class="inline-flex min-h-10 items-center border border-line bg-white px-3.5 text-[13px] font-semibold whitespace-nowrap text-ink transition hover:border-wine hover:text-wine aria-[current]:border-wine aria-[current]:bg-wine aria-[current]:text-white"
         >{cat.nombre}</a>
       </li>
     ))}

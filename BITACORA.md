@@ -46,6 +46,6 @@ Precio de menor a mayor por defecto en datos del catálogo, selector y filtros d
 
 ### Pedido por WhatsApp más directo — 23 de diciembre de 2026
 
-Umami, del 27 de noviembre al 23 de diciembre: 87 % de las visitas son desde teléfono; tocaron WhatsApp 105 de 741 sesiones en Solo Ofrendas (14 %) y 6 de 142 en el inicio (4 %). El evento `whatsapp_click` distingue ahora `tipo` `portada` y `flotante`, además de `producto`, `carrito` y `contacto`, y el inicio también registra ficha y carrito.
+Umami, del 27 de noviembre al 23 de diciembre: 87 % de las visitas son desde teléfono; tocaron WhatsApp 105 de 741 sesiones en Solo Ofrendas (14 %) y 6 de 142 en el inicio (4 %). El evento `whatsapp_click` distingue `producto`, `carrito` y `contacto`, y el inicio también registra ficha y carrito.
 
-Portada compacta con «Pedir por WhatsApp», accesos por flor y ocasión en cuadrícula, barra de secciones fija (`BarraCategorias.astro`) y botón flotante a todo el ancho en teléfono que abre el chat; con productos en el carrito lo sustituye «Continuar pedido». Comparar estas cifras tras un par de semanas.
+Portada compacta que lleva al catálogo, accesos por flor y ocasión en cuadrícula y barra de secciones fija (`BarraCategorias.astro`). Por instrucción del propietario no hay botón general de WhatsApp en portada ni flotante: el cliente elige primero un arreglo. Con productos en el carrito aparece «Continuar pedido». Comparar estas cifras tras un par de semanas.

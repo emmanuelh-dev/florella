@@ -10,9 +10,6 @@ const destacados = [...new Map(categorias.flatMap((cat) => cat.productos)
   .map((prod) => [prod.id, prod])).values()];
 const bloques = [...(destacados.length ? [{ nombre: 'Destacados', slug: 'destacados', productos: destacados }] : []), ...categorias];
 
-const PEDIDO =
-  'https://wa.me/528142547600?text=' +
-  encodeURIComponent('Hola, quiero hacer un pedido de Solo Ofrendas.');
 ---
 
 <Layout
@@ -51,24 +48,12 @@ const PEDIDO =
           Comprometidos con tu tranquilidad en momentos difíciles. Arreglos
           fúnebres de alta calidad, diseñados con respeto y empatía.
         </p>
-        <div class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:gap-3">
-          <a
-            href={PEDIDO}
-            data-tipo="portada"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex min-h-12 items-center justify-center gap-2 bg-wine px-2 text-[12px] font-semibold min-[350px]:whitespace-nowrap min-[380px]:text-[13px] text-white transition hover:bg-wine-hover sm:px-6 sm:text-sm"
-          >
-            <svg class="h-4 w-4 shrink-0" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
-            Pedir por WhatsApp
-          </a>
-          <a
-            href="#catalogo"
-            class="inline-flex min-h-12 items-center justify-center gap-2 border border-wine bg-white px-2 text-[12px] font-semibold min-[350px]:whitespace-nowrap min-[380px]:text-[13px] text-wine transition hover:bg-wine-soft sm:px-6 sm:text-sm"
-          >
-            Ver modelos <svg class="h-4 w-4 shrink-0" aria-hidden="true"><use href="#i-arrow"></use></svg>
-          </a>
-        </div>
+        <a
+          href="#catalogo"
+          class="inline-flex min-h-12 items-center justify-center gap-2 bg-wine px-6 text-sm font-semibold text-white transition hover:bg-wine-hover"
+        >
+          Ver modelos <svg class="h-4 w-4 shrink-0" aria-hidden="true"><use href="#i-arrow"></use></svg>
+        </a>
         <p class="text-[11.5px] text-ink-secondary">
           Si requiere factura se agrega el IVA al costo TOTAL del servicio.
         </p>

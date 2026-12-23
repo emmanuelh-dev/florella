@@ -24,9 +24,6 @@ const avisosServicio = [
 
 // Cada catálogo tiene su propia navegación.
 const categoriasSolo = enSoloOfrendas ? await getCategoriasSoloOfrendas() : [];
-const enlaceWhatsapp = enSoloOfrendas
-  ? "https://wa.me/528142547600?text=" + encodeURIComponent("Hola, quiero hacer un pedido de Solo Ofrendas.")
-  : "https://wa.me/528113820017?text=" + encodeURIComponent("Hola, quiero hacer un pedido de Florella.");
 const inicioHref = enSoloOfrendas ? "/solo-ofrendas" : "/";
 const navegacion = enSoloOfrendas
   ? [
@@ -83,7 +80,7 @@ const negocio = {
         const link = event.target.closest?.('a[href*="wa.me/"]');
         if (!link) return;
         const negocio = link.href.includes('528142547600') ? 'solo_ofrendas' : 'florella';
-        const tipo = link.dataset.tipo || (link.matches('[data-product-whatsapp], [data-dialog-whatsapp]') ? 'producto' : 'contacto');
+        const tipo = link.matches('[data-product-whatsapp], [data-dialog-whatsapp]') ? 'producto' : 'contacto';
         if (negocio === 'solo_ofrendas') {
           const url = new URL(link.href);
           if (!url.searchParams.get('text')) {
@@ -358,7 +355,7 @@ const negocio = {
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-line bg-white pb-13 sm:pb-0">
+    <footer class="border-t border-line bg-white">
       <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div
           class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center"
@@ -401,19 +398,6 @@ const negocio = {
         </div>
       </div>
     </footer>
-
-    <!-- WhatsApp flotante: abre el chat; con productos en el carrito lo sustituye «Continuar» -->
-    <a
-      id="floating-order"
-      href={enlaceWhatsapp}
-      data-tipo="flotante"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="fixed inset-x-0 bottom-0 z-[80] flex min-h-13 items-center justify-center gap-2 bg-wine px-4 pb-[env(safe-area-inset-bottom)] text-sm font-semibold text-white shadow-lg transition hover:bg-wine-hover sm:inset-x-auto sm:right-4 sm:bottom-4"
-    >
-      <svg class="h-5 w-5" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
-      <span>Pedir por WhatsApp</span>
-    </a>
 
     <!-- Cart Drawer -->
     <dialog

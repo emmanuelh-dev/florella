@@ -42,6 +42,25 @@
     }, { threshold: 0.5 });
     cards.forEach((card) => observer.observe(card));
   }
+  // Resalta en la barra la sección que se está viendo y la mantiene a la vista.
+  const sectionNav = $('[data-section-nav]');
+  if (sectionNav && 'IntersectionObserver' in window) {
+    const list = sectionNav.querySelector('ul');
+    const links = new Map(Array.from(sectionNav.querySelectorAll('a'), (link) => [link.hash.slice(1), link]));
+    const visible = new Set();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => visible[entry.isIntersecting ? 'add' : 'delete'](entry.target.id));
+      const current = [...links.keys()].find((id) => visible.has(id));
+      links.forEach((link, id) => {
+        if (id !== current) { link.removeAttribute('aria-current'); return; }
+        if (link.hasAttribute('aria-current')) return;
+        link.setAttribute('aria-current', 'location');
+        const offset = link.getBoundingClientRect().left - list.getBoundingClientRect().left;
+        list.scrollTo({ left: list.scrollLeft + offset - (list.clientWidth - link.offsetWidth) / 2 });
+      });
+    }, { rootMargin: '-140px 0px -70% 0px' });
+    links.forEach((_, id) => { const section = document.getElementById(id); if (section) observer.observe(section); });
+  }
   // Filtro de precio: el tope lo define la página (atributo max del slider).
   const maxPriceInputEl = $('#max-price');
   const precioMax = maxPriceInputEl ? Number(maxPriceInputEl.max) || 2500 : 2500;
@@ -222,8 +241,6 @@
     if (badge) badge.textContent = String(count);
     const continueOrder = $('#continue-order');
     if (continueOrder) continueOrder.hidden = count === 0;
-    const floatingOrder = $('#floating-order');
-    if (floatingOrder) floatingOrder.hidden = count > 0;
     const cartButton = $('[data-open-dialog="cart-dialog"]');
     if (cartButton) cartButton.setAttribute('aria-label', 'Abrir carrito, ' + count + (count === 1 ? ' producto' : ' productos'));
     const cartTotal = $('#cart-total');
