@@ -12,7 +12,7 @@ const negocio = negocioDeRuta(Astro.url.pathname);
 
 <nav aria-labelledby="secciones-titulo" class="bg-wine-soft">
   <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-2.5 sm:flex-row sm:py-4 sm:items-center sm:justify-between sm:px-6">
-    <p id="secciones-titulo" class="sr-only font-serif sm:not-sr-only text-xl font-semibold text-ink sm:text-2xl">¿Qué buscas?</p>
+    <p id="secciones-titulo" class="sr-only sm:not-sr-only text-xl font-semibold text-ink sm:text-2xl">¿Qué buscas?</p>
     <div class="grid grid-cols-3 gap-2">
       {SECCIONES.map(({ href, texto }) => {
         const esPaginaActual = rutaSeccion === href;

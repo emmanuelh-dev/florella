@@ -4,7 +4,7 @@ const { titulo, fotos } = Astro.props;
 ---
 
 <figure class="mt-8">
-  <figcaption class="mb-3 font-serif text-xl font-semibold">{titulo}</figcaption>
+  <figcaption class="mb-3 text-xl font-semibold">{titulo}</figcaption>
   <div class:list={['grid grid-cols-2 gap-2 sm:gap-3', fotos.length > 2 && 'lg:grid-cols-3']}>
     {fotos.map(({ archivo, ancho, alto, alt }, i) => (
       <img
