@@ -53,6 +53,7 @@ class Receptor(BaseHTTPRequestHandler):
 class Servidor(HTTPServer):
     """Atiende el socket que entrega systemd y sale tras un rato sin avisos."""
 
+    address_family = socket.AF_UNIX
     timeout = INACTIVO
     activo = True
 
