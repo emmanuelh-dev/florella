@@ -23,7 +23,15 @@ Definidos en `src/data/catalogo.js`, contra la API pública de Mimir:
 - **Florella** → `cat_s0D5tDDUOIs7gwy4M8hJrqvYhoWs-syU` (inicio).
 - **Solo Ofrendas** → `cat_hI3DcBZRTZld1yTUC27djSPfZp3hr2Ev` (orden: coronas → arreglos → canastillas).
 
-**Actualizar precios/fotos:** se hace en el panel de Mimir. En dev se ve al refrescar; para publicar, `bun run build`. Los `*.snapshot.json` son solo respaldo si la API falla.
+**Actualizar precios/fotos:** se hace en el panel de Mimir y se publica solo (ver abajo). En dev se ve al refrescar. Los `*.snapshot.json` son solo respaldo si la API falla.
+
+### Publicación automática
+`deploy/florella-publicador.timer` ejecuta cada 5 min `scripts/publicar-catalogo.mjs` en una copia propia (`/var/lib/florella-publicador/sitio`). Compara datos y contenido de las fotos de ambos catálogos con `public/catalogo-version.json`; si dos revisiones seguidas ven el mismo cambio, compila, prueba, hace push a `main` y comprueba el sitio público. Si falla, o si desaparece más de la mitad de los productos, no publica y avisa por correo a `git config user.email`.
+
+- Ver qué hizo: `journalctl -u florella-publicador.service`
+- Publicar sin esperar: `systemctl start florella-publicador.service` (dos veces: la primera sólo detecta)
+- Pausar: `systemctl stop florella-publicador.timer`
+- Instalar: copiar `deploy/florella-publicador.*` a `/etc/systemd/system/`.
 
 ## Convenciones
 - **Todo en componentes**: las páginas sólo arman piezas; si algo se repite, se extrae.

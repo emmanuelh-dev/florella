@@ -1,0 +1,14 @@
+[Unit]
+Description=Publica el sitio de Florella cuando cambia el catalogo en Mimir
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/var/lib/florella-publicador/sitio
+StateDirectory=florella-publicador
+Environment=HOME=/root
+Environment=PATH=/root/.nvm/versions/node/v22.23.4/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/root/.nvm/versions/node/v22.23.4/bin/node scripts/publicar-catalogo.mjs
+TimeoutStartSec=45min
+Nice=10
