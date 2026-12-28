@@ -1,0 +1,8 @@
+[Unit]
+Description=Publica el sitio de Florella cuando Mimir avisa un cambio
+
+[Path]
+PathExists=/var/lib/private/florella-avisos/pendiente
+
+[Install]
+WantedBy=paths.target

@@ -26,12 +26,12 @@ Definidos en `src/data/catalogo.js`, contra la API pública de Mimir:
 **Actualizar precios/fotos:** se hace en el panel de Mimir y se publica solo (ver abajo). En dev se ve al refrescar. Los `*.snapshot.json` son solo respaldo si la API falla.
 
 ### Publicación automática
-`deploy/florella-publicador.timer` ejecuta cada 5 min `scripts/publicar-catalogo.mjs` en una copia propia (`/var/lib/florella-publicador/sitio`). Compara datos y contenido de las fotos de ambos catálogos con `public/catalogo-version.json`; si dos revisiones seguidas ven el mismo cambio, compila, prueba, hace push a `main` y comprueba el sitio público. Si falla, o si desaparece más de la mitad de los productos, no publica y avisa por correo a `git config user.email`.
+Los webhooks «Página web» de Florella y Solo Ofrendas (Mímir → Conexiones → Webhooks) avisan a `https://mimir.bysmax.com/avisos/florella` cuando cambia un producto o una categoría. `scripts/recibir-avisos.py` comprueba la firma y deja el aviso pendiente; `scripts/publicar-catalogo.mjs` arranca en una copia propia (`/var/lib/florella-publicador/sitio`), espera 5 min sin más avisos y compara datos y fotos con `public/catalogo-version.json`. Si hay cambios compila, prueba, hace push a `main` y comprueba el sitio público. Si falla, o si desaparece más de la mitad de los productos, no publica y avisa por correo a `git config user.email`. Sin avisos no se ejecuta nada.
 
-- Ver qué hizo: `journalctl -u florella-publicador.service`
-- Publicar sin esperar: `systemctl start florella-publicador.service` (dos veces: la primera sólo detecta)
-- Pausar: `systemctl stop florella-publicador.timer`
-- Instalar: copiar `deploy/florella-publicador.*` a `/etc/systemd/system/`.
+- Ver qué hizo: `journalctl -u florella-publicador.service -u florella-avisos.service`
+- Publicar sin esperar: `systemctl start florella-publicador.service` (o «Probar» en el webhook, que espera los 5 min)
+- Pausar: poner en pausa los webhooks en Mímir.
+- Instalar: `deploy/*.service`, `*.socket` y `*.path` en `/etc/systemd/system/`; `scripts/recibir-avisos.py` en `/usr/local/lib/florella/`; las claves de firma, una por línea, en `/etc/florella-avisos/claves` (600); `deploy/florella-avisos.nginx.conf` dentro del servidor HTTPS de `mimir.bysmax.com`.
 
 ## Convenciones
 - **Todo en componentes**: las páginas sólo arman piezas; si algo se repite, se extrae.

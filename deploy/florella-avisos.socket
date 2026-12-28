@@ -1,0 +1,10 @@
+[Unit]
+Description=Recibe los webhooks de Mimir para el sitio de Florella
+
+[Socket]
+ListenStream=/run/florella-avisos.sock
+SocketUser=www
+SocketMode=0600
+
+[Install]
+WantedBy=sockets.target

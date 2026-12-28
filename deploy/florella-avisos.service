@@ -1,0 +1,17 @@
+[Unit]
+Description=Comprueba el webhook de Mimir y deja pendiente la publicacion
+
+[Service]
+ExecStart=/usr/bin/python3 -I /usr/local/lib/florella/recibir-avisos.py
+LoadCredential=claves:/etc/florella-avisos/claves
+DynamicUser=yes
+StateDirectory=florella-avisos
+PrivateNetwork=yes
+ProtectHome=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+MemoryMax=64M

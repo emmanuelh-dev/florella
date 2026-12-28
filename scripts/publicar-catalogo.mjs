@@ -1,26 +1,28 @@
-// Publica el sitio cuando cambia el catalogo en Mimir. Lo ejecuta cada cinco
-// minutos deploy/florella-publicador.timer, en una copia propia del repositorio.
+// Publica el sitio cuando cambia el catalogo en Mimir. Lo arranca
+// deploy/florella-publicador.path cuando llega un webhook, en una copia propia
+// del repositorio. A mano publica de inmediato.
 //
-// Publica solo si dos revisiones seguidas ven el mismo cambio, compila y prueba
-// antes del push, y comprueba que el sitio publico quede con esa version.
+// Espera cinco minutos sin avisos para no publicar una edicion a medias, compila
+// y prueba antes del push, y comprueba que el sitio publico quede con esa version.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const API = process.env.PUBLICADOR_API || 'https://mimir.bysmax.com/public/catalog';
 const SITIO = process.env.PUBLICADOR_SITIO || 'https://florella.bysmax.com';
 const ESPERA_MS = Number(process.env.PUBLICADOR_ESPERA_MS || 10 * 60_000);
-const ESTADO = join(process.env.STATE_DIRECTORY || '.', 'estado.json');
+const CALMA_MS = Number(process.env.PUBLICADOR_CALMA_MS || 5 * 60_000);
 const VERSION = 'public/catalogo-version.json';
 const CATALOGOS = {
   'src/data/florella.snapshot.json': 'cat_s0D5tDDUOIs7gwy4M8hJrqvYhoWs-syU',
   'src/data/solo-ofrendas.snapshot.json': 'cat_hI3DcBZRTZld1yTUC27djSPfZp3hr2Ev',
 };
 const INTENTOS = 2;
-const FALLOS_PARA_AVISAR = 6;
+const LECTURAS = 6;
 
+const dormir = (ms) => new Promise((listo) => setTimeout(listo, ms));
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const correr = (cmd, ...args) => execFileSync(cmd, args, { cwd: raiz, encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'pipe'] });
 const leerJSON = (archivo, defecto) => { try { return JSON.parse(readFileSync(archivo, 'utf8')); } catch { return defecto; } };
@@ -32,11 +34,26 @@ export function catalogoSospechoso(antes, ahora) {
   return total === 0 || total < productos(antes).length / 2;
 }
 
-/** Decide que hacer con la version vista: nada, esperar a que se estabilice o publicar. */
-export function decidir(huella, publicada, estado) {
-  if (huella === publicada) return 'nada';
-  if (estado.vista !== huella) return 'esperar';
-  return (estado.intentos || 0) >= INTENTOS ? 'nada' : 'publicar';
+/** Espera a que el ultimo aviso tenga cierta edad y lo da por atendido antes de leer el catalogo. */
+export async function esperarCalma(aviso, calma) {
+  while (aviso && existsSync(aviso)) {
+    const falta = calma - (Date.now() - statSync(aviso).mtimeMs);
+    if (falta <= 0) return rmSync(aviso);
+    await dormir(falta);
+  }
+}
+
+/** Repite una tarea que falla, con una pausa entre intentos. */
+export async function reintentar(veces, pausa, tarea) {
+  for (let intento = 1; ; intento += 1) {
+    try {
+      return await tarea();
+    } catch (err) {
+      if (err.definitivo || intento >= veces) throw err;
+      console.error(`Intento ${intento} de ${veces}: ${err.message}`);
+      await dormir(pausa);
+    }
+  }
 }
 
 /** Mimir conserva la direccion de una foto reemplazada: la huella usa su contenido. */
@@ -78,7 +95,7 @@ async function publicadoEnSitio(huella) {
       const version = JSON.parse(await pedir(`${SITIO}/catalogo-version.json?t=${Date.now()}`));
       if (version.huella === huella) return true;
     } catch { /* La version anterior del sitio sigue publicada. */ }
-    await new Promise((listo) => setTimeout(listo, Math.min(15_000, ESPERA_MS)));
+    await dormir(Math.min(15_000, ESPERA_MS));
   } while (Date.now() < limite);
   return false;
 }
@@ -113,49 +130,35 @@ async function publicar(huella, catalogos) {
   }
 }
 
-async function revisar() {
-  const estado = leerJSON(ESTADO, {});
-  const guardar = () => writeFileSync(ESTADO, JSON.stringify(estado));
-  let catalogos, huella;
-  try {
-    correr('git', 'fetch', '-q', 'origin', 'main');
-    correr('git', 'reset', '-q', '--hard', 'origin/main');
-    catalogos = await Promise.all(Object.values(CATALOGOS).map(async (id) => JSON.parse(await pedir(`${API}/${id}`))));
-    huella = await calcularHuella(catalogos, pedir);
-    estado.fallos = 0;
-  } catch (err) {
-    estado.fallos = (estado.fallos || 0) + 1;
-    guardar();
-    console.error(`No se pudo revisar el catalogo (${estado.fallos}): ${err.message}`);
-    if (estado.fallos === FALLOS_PARA_AVISAR) avisar('no se pueden revisar los cambios del catálogo', `Lleva media hora fallando. El sitio sigue con su última versión.\n\n${err.message}`);
+async function leerCatalogos() {
+  correr('git', 'fetch', '-q', 'origin', 'main');
+  correr('git', 'reset', '-q', '--hard', 'origin/main');
+  const catalogos = await Promise.all(Object.values(CATALOGOS).map(async (id) => JSON.parse(await pedir(`${API}/${id}`))));
+  return { catalogos, huella: await calcularHuella(catalogos, pedir) };
+}
+
+async function publicarCambios() {
+  const { catalogos, huella } = await reintentar(LECTURAS, CALMA_MS, leerCatalogos);
+  if (huella === leerJSON(join(raiz, VERSION), {}).huella) {
+    console.log('El sitio ya tiene el catálogo vigente.');
     return;
   }
+  Object.keys(CATALOGOS).forEach((archivo, i) => {
+    if (catalogoSospechoso(leerJSON(join(raiz, archivo), {}), catalogos[i])) {
+      throw Object.assign(new Error(`Desapareció más de la mitad de los productos de ${archivo}. Si es a propósito, publícalo a mano.`), { definitivo: true });
+    }
+  });
+  await publicar(huella, catalogos);
+  console.log(`Publicado y comprobado: ${huella}`);
+}
 
-  const accion = decidir(huella, leerJSON(join(raiz, VERSION), {}).huella, estado);
-  if (estado.vista !== huella) Object.assign(estado, { vista: huella, intentos: 0 });
-  if (accion === 'publicar') estado.intentos += 1;
-  guardar();
-  if (accion !== 'publicar') {
-    if (accion === 'esperar') console.log(`Cambio ${huella} detectado; se publica si sigue igual en la proxima revision.`);
-    return;
-  }
-
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  await esperarCalma(process.env.PUBLICADOR_AVISO, CALMA_MS);
   try {
-    Object.keys(CATALOGOS).forEach((archivo, i) => {
-      if (catalogoSospechoso(leerJSON(join(raiz, archivo), {}), catalogos[i])) {
-        estado.intentos = INTENTOS;
-        throw new Error(`Desapareció más de la mitad de los productos de ${archivo}. Si es a propósito, publícalo a mano.`);
-      }
-    });
-    await publicar(huella, catalogos);
-    console.log(`Publicado y comprobado: ${huella}`);
+    await reintentar(INTENTOS, CALMA_MS, publicarCambios);
   } catch (err) {
-    guardar();
     const detalle = [err.message, err.stdout, err.stderr].filter(Boolean).join('\n').slice(-3000);
-    console.error(detalle);
-    if (err.definitivo || estado.intentos >= INTENTOS) avisar('no se publicaron los cambios del catálogo', `El sitio sigue con su versión anterior.\n\n${detalle}`);
+    avisar('no se publicaron los cambios del catálogo', `El sitio sigue con su versión anterior.\n\n${detalle}`);
     process.exitCode = 1;
   }
 }
-
-if (process.argv[1] === fileURLToPath(import.meta.url)) await revisar();
